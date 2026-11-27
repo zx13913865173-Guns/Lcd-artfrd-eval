@@ -1,0 +1,10 @@
+{
+  "n_judgments": 304,
+  "n_per_condition": 76,
+  "spearman_rho": 0.373075849352122,
+  "cluster_bootstrap_ci": [
+    0.28322627691454644,
+    0.46760259416605693
+  ],
+  "citation_based_reference": "ArtFRD validation in [2] used as auxiliary link"
+}

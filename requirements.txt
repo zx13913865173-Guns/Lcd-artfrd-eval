@@ -1,0 +1,11 @@
+# 依赖清单（复现 FP-LCD × ArtFRD 评估链）
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+pandas>=2.0
+Pillow>=10.0
+matplotlib>=3.7
+PyYAML>=6.0
+# OCR 置信度计算（真实模式需要；合成模式可不装）
+# pytesseract>=0.3.10
+# tqdm>=4.65

@@ -1,0 +1,25 @@
+{
+  "CGL": {
+    "C1_Full": 0.41227089880362283,
+    "C2_wo_Projection": 0.5475768163621414
+  },
+  "PKU": {
+    "C1_Full": 0.4290717980509971,
+    "C2_wo_Projection": 0.5585288903324233
+  },
+  "PKU_paired_gap": {
+    "n": 150,
+    "gap": -0.1294570922814261,
+    "paired_diff_sd": 0.04248161255273572,
+    "paired_diff_se": 0.0034686091401605083,
+    "ci_lo": -0.13625544127258715,
+    "ci_hi": -0.12265874329026506,
+    "excludes_zero": true
+  },
+  "absolute_shift": {
+    "C1_Full": 0.016800899247374268,
+    "C2_wo_Projection": 0.010952073970281861
+  },
+  "rank_persistent": true,
+  "sign_preserved": true
+}

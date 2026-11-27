@@ -1,0 +1,103 @@
+# ============================================================
+# 全局配置：FP-LCD × ArtFRD 评估链复现
+# ============================================================
+
+project:
+  name: fplcd-artfrd-eval
+  seed: 20251110          # 论文数据生成时间戳同源，保证可复现
+
+paths:
+  data_root: data
+  cgl_dir: data/CGL
+  pku_dir: data/PKU
+  reference_dir: data/reference      # 专业海报参考池（750 张）
+  render_out: results/rendered
+  cache_out: results/cache
+  figure_out: results/figures
+
+# ---- 数据划分（对应论文 Section 4.1 / 4.3）----
+dataset:
+  cgl:
+    annotated_pairs: 60548           # CGL 标注 poster–layout 对数
+    unannotated_canvases: 1000
+    test_size_after_filter: 6002     # 过滤后测试画布数
+  pku:
+    annotated_posters: 9974
+    unannotated_canvases: 905
+    test_size_after_filter: 998      # 9974 × 10% 上取整
+  split: [8, 1, 1]                   # 标准 8:1:1 划分
+  sample_canvases: 150               # 主实验共享画布数
+
+# ---- 渲染控制模板（对应论文 Section 3）----
+render:
+  canvas_size: [1024, 768]           # 统一画布尺寸
+  palette: fixed                     # 固定调色板
+  font_family: DejaVuSans            # 固定字体族
+  texture: flat                      # 固定纹理
+  engine: pillow                     # 固定渲染引擎
+  dpi: 150
+
+# ---- 四个评估配置（对应论文 Section 3）----
+configs:
+  C1_Full:
+    projection: true
+    hard_constraints: true
+    soft_constraints: true
+    adaptive_weighting: true
+  C2_wo_Projection:
+    projection: false
+    hard_constraints: true
+    soft_constraints: true
+    adaptive_weighting: true
+  C3_HardOnly:
+    projection: true
+    hard_constraints: true
+    soft_constraints: false        # 软约束移除 → 自适应权重失去作用对象
+    adaptive_weighting: false
+  C4_wo_Adaptive:
+    projection: true
+    hard_constraints: true
+    soft_constraints: true         # 软约束保留为固定权重
+    adaptive_weighting: false
+
+# ---- 稳健性操纵（对应论文 Section 4.2）----
+robustness:
+  element_counts: [3, 5, 7]
+  projection_intervals: [1, 3, 5]    # 投影间隔 s
+
+# ---- 参考分布（对应论文 Section 3）----
+reference:
+  professional_pool: 750             # held-out 专业海报集
+  primary_size: 500                  # 仅按美学筛选
+  secondary_size: 250                # 与主参考不相交
+  stability_sizes_primary: [100, 200, 300, 400, 500]
+  stability_sizes_secondary: [100, 150, 200, 250]
+
+# ---- 负样本扰动（对应论文 Section 4.1）----
+perturbation:
+  n_controls: 150                    # 150 个合成负样本
+  types: [displacement, size_jitter, margin_violation]
+  severity: [mild, moderate, severe]
+  thresholds:                        # 每类致害严重度的定义
+    displacement_pct_of_width: [2, 5]        # <2% / 2–5% / >5%
+    size_jitter_pct: [10, 25]                # <10% / 10–25% / >25%
+    margin_breach_pct: [10, 30]              # <10% / 10–30% / >30%
+
+# ---- 特征消融（对应论文 Section 7.2）----
+feature_ablation:
+  n_canvases: 75                     # 150 的一半
+  dimensions: [brushstroke, composition, lighting, color]
+
+# ---- 统计设置（对应论文 Section 5）----
+stats:
+  alpha: 0.05
+  ci: 0.95
+  bootstrap_B: 2000                  # 配对 bootstrap / 聚类 bootstrap
+  cv_stability_threshold: 0.04       # 主参考在 400 张处 CV 低于该值
+
+# ---- 校准（对应论文 Section 4.5）----
+calibration:
+  binary_judgments: 304
+  per_condition: 76
+  visual_pairs: 50
+  n_raters: 2

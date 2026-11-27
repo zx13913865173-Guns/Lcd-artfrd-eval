@@ -1,0 +1,183 @@
+# ============================================================
+# 论文报告数值（用于复现结果的核对）
+# 数据来源：论文正文 Section 4–5 与 Figure 2/6，逐条抄录
+# 单位说明：距离均为 ArtFRD Fisher–Rao 距离（相对指定参考）；
+#           CI 为 95% 配对正态近似区间；bootstrap B = 2000
+# ============================================================
+
+# ---- 4.1 逐步消融：合规指标 + ArtFRD（CGL，150 画布，600 海报）----
+stepwise_ablation:
+  C1_Full:
+    feasibility_rate: 0.897
+    feasibility_se: 0.025
+    overlap_rate: 0.029
+    overlap_sd: 0.012
+    alignment_error_px: 5.2
+    alignment_error_sd: 1.4
+    ocr_confidence: 0.91
+    ocr_confidence_sd: 0.03
+    artfrd_distance: 0.418
+    artfrd_sd: 0.061
+  C2_wo_Projection:
+    feasibility_rate: 0.789
+    feasibility_se: 0.033
+    overlap_rate: 0.051
+    overlap_sd: 0.019
+    alignment_error_px: 7.8
+    alignment_error_sd: 2.1
+    ocr_confidence: 0.86
+    ocr_confidence_sd: 0.04
+    artfrd_distance: 0.552
+    artfrd_sd: 0.074
+  C3_HardOnly:
+    feasibility_rate: 0.887
+    feasibility_se: 0.026
+    overlap_rate: 0.032
+    overlap_sd: 0.014
+    artfrd_distance: 0.446
+    artfrd_sd: 0.066
+  C4_wo_Adaptive:
+    feasibility_rate: 0.880
+    feasibility_se: 0.027
+    overlap_rate: 0.033
+    overlap_sd: 0.015
+    artfrd_distance: 0.394
+    artfrd_sd: 0.059
+
+# ---- 配对缺口（Full–w/o Projection）三种参考下 ----
+paired_gaps:
+  full_vs_wo_projection:
+    primary:
+      gap: -0.134
+      ci: [-0.149, -0.119]
+      paired_diff_sd: 0.096
+    compliance_screened_control:
+      gap: -0.151
+      ci: [-0.168, -0.134]
+      paired_diff_sd: 0.107
+    secondary:
+      gap: -0.127
+      ci: [-0.143, -0.111]
+      paired_diff_sd: 0.100
+  c3_vs_c4:
+    primary:
+      gap: 0.052
+      ci: [0.038, 0.066]
+      paired_diff_sd: 0.087
+    secondary:
+      gap: 0.049
+      ci: [0.035, 0.063]
+      paired_diff_sd: 0.087
+
+# ---- 组内收敛相关（Spearman，N = 150 / 配置）----
+within_config_correlation:
+  C1_Full:      {feasibility: -0.28, overlap: 0.34, alignment: 0.31, ocr: -0.22}
+  C2_wo_Projection: {feasibility: -0.24, overlap: 0.29, alignment: 0.27, ocr: -0.19}
+  C3_HardOnly:  {feasibility: -0.21, overlap: 0.26, alignment: 0.24, ocr: -0.17}
+  C4_wo_Adaptive: {feasibility: -0.19, overlap: 0.23, alignment: 0.21, ocr: -0.15}
+direction_consistency_count: "16/16"
+
+# ---- McNemar（C3 vs C4）----
+mcnemar_c3_vs_c4:
+  table: {b: 8, c: 7, both: 125, neither: 10}
+  feasibility_diff: 0.007
+  chi2: 0.07
+  p_value: 0.80
+  newcombe_ci: [-0.036, 0.050]
+  overlap_diff: -0.001
+  overlap_ci: [-0.003, 0.001]
+  overlap_paired_diff_sd: 0.012
+  d_z_feasibility: 0.12
+  d_z_overlap: 0.08
+
+# ---- 视觉验证（C3 vs C4，50 对）----
+visual_verification:
+  n_pairs: 50
+  n_raters: 2
+  agreement: 41
+  raw_agreement: 0.82
+  cohens_kappa: 0.64
+  favorable_wo_adaptive: 41
+  indeterminate: 9
+  opposite: 0
+
+# ---- 负样本敏感性（3×3 设计）----
+negative_control_sensitivity:
+  perturbation_types: [displacement, size_jitter, margin_violation]
+  severity_levels: [mild, moderate, severe]
+  cells: 9
+  per_cell: [16, 17]
+  per_severity: 50
+  per_type: 50
+  mild_delta:   {value: 0.034, ci: [0.021, 0.047]}
+  moderate_delta: {value: 0.089, ci: [0.071, 0.107]}
+  severe_delta: {value: 0.156, ci: [0.131, 0.181]}
+
+# ---- 4.2 稳健性：复杂度与约束强度 ----
+robustness:
+  element_count:
+    "3": {gap: -0.121, ci: [-0.136, -0.106]}
+    "5": {gap: -0.134, ci: [-0.149, -0.119]}
+    "7": {gap: -0.108, ci: [-0.123, -0.093]}
+  projection_interval:
+    "1": {gap: -0.142, ci: [-0.157, -0.127]}
+    "3": {gap: -0.134, ci: [-0.149, -0.119]}
+    "5": {gap: -0.116, ci: [-0.131, -0.101]}
+  bootstrap_B: 2000
+
+# ---- 4.3 跨数据集（CGL → PKU）----
+cross_dataset:
+  CGL: {C1_Full: 0.418, C2_wo_Projection: 0.552}
+  PKU:
+    C1_Full: {distance: 0.431, sd: 0.064}
+    C2_wo_Projection: {distance: 0.559, sd: 0.077}
+    paired_gap: -0.128
+    paired_gap_ci: [-0.144, -0.112]
+  absolute_shift: {C1_Full: 0.013, C2_wo_Projection: 0.007}
+
+# ---- 4.4 跨方法合规收敛（按 overlap 排序）----
+cross_method:
+  PosterLlama: {overlap_pku: 0.0008, overlap_cgl: 0.0006, artfrd_rank: 1}
+  UniLayDiff:  {overlap_pku: 0.0018, overlap_cgl: 0.0015, artfrd_rank: 2}
+  RALF:        {overlap_pku: 0.0095, overlap_cgl: 0.0064, artfrd_rank: 3}
+  CGL_GAN_baseline: {overlap_cgl: 0.0080, artfrd_rank: 4}
+  RADM: {note: "单列为参考点，不计入秩一致性"}
+
+# ---- 4.5 校准 ----
+calibration:
+  binary_judgments: 304
+  per_condition: 76
+  spearman_rho: 0.31
+  spearman_ci: [0.18, 0.43]
+  cluster_bootstrap_B: 2000
+
+# ---- 7.2 特征消融（300 样本，图像固定）----
+feature_ablation:
+  n_samples: 300
+  baseline: full_feature
+  composition_delta: 0.081
+  brushstroke_delta: 0.019
+  lighting_delta: 0.021
+  color_delta: 0.013
+  note: "独立敏感性对比，非 Full–w/o Projection 缺口的可加分解"
+
+# ---- Section 5 效应量 ----
+effect_size:
+  cohens_dz: 1.40
+  paired_diff_sd: 0.096
+  cliffs_delta: 0.83
+
+# ---- Section 5 参考集稳定性 ----
+reference_stability:
+  primary_cv_below: 0.04
+  primary_cv_image_count: 400
+  secondary_cv_at_250: 0.052
+
+# ---- Section 3 参考分布构成 ----
+reference_composition:
+  professional_pool: 750
+  primary: 500
+  compliance_screened_pass: 412
+  compliance_screened_excluded: 88
+  excluded_rate: 0.176
+  secondary: 250

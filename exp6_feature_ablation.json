@@ -1,0 +1,32 @@
+{
+  "n_samples": 300,
+  "n_canvases": 75,
+  "deltas": {
+    "brushstroke": {
+      "delta": 0.0171549398139087,
+      "sd": 0.009903758356573677,
+      "n": 75,
+      "is_largest": false
+    },
+    "composition": {
+      "delta": 0.0795372236137535,
+      "sd": 0.009368641145298322,
+      "n": 75,
+      "is_largest": true
+    },
+    "lighting": {
+      "delta": 0.02084569850507873,
+      "sd": 0.009533420141085727,
+      "n": 75,
+      "is_largest": false
+    },
+    "color": {
+      "delta": 0.01348058078060836,
+      "sd": 0.009795323440593915,
+      "n": 75,
+      "is_largest": false
+    }
+  },
+  "dominant_dimension": "composition",
+  "note": "独立敏感性对比，非可加分解；composition 增量最大，与固定模板设计一致"
+}

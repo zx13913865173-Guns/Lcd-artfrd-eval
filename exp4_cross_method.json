@@ -1,0 +1,41 @@
+{
+  "overlap": {
+    "PosterLlama": {
+      "PKU": 0.0008,
+      "CGL": 0.0006
+    },
+    "UniLayDiff": {
+      "PKU": 0.0018,
+      "CGL": 0.0015
+    },
+    "RALF": {
+      "PKU": 0.0095,
+      "CGL": 0.0064
+    },
+    "CGL_GAN_baseline": {
+      "CGL": 0.008
+    }
+  },
+  "artfrd_rank": {
+    "PosterLlama": 1,
+    "UniLayDiff": 2,
+    "RALF": 3,
+    "CGL_GAN_baseline": 4
+  },
+  "overlap_rank": {
+    "PosterLlama": 1,
+    "UniLayDiff": 2,
+    "RALF": 3,
+    "CGL_GAN_baseline": 4
+  },
+  "ordered_by_overlap": [
+    "PosterLlama",
+    "UniLayDiff",
+    "RALF",
+    "CGL_GAN_baseline"
+  ],
+  "rank_consistent_count": "4/4",
+  "excluded": {
+    "RADM": "报告指标集不含同一划分下可直接比较的 overlap，单列为参考点"
+  }
+}
