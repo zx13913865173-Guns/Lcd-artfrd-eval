@@ -1,7 +1,3 @@
-"""4.2 稳健性：布局复杂度与约束强度（元素数 3/5/7、投影间隔 s=1/3/5）。
-
-准则为**方向持续性**而非效应量不变性：每个水平下 Full–w/o Projection 的
-ArtFRD 缺口符号保持为负，且 95% CI 不含零。
 
 运行：
     python -m src.experiments.exp2_robustness --synthetic
