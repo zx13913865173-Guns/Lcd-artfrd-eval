@@ -1,10 +1,4 @@
-"""Fisher–Rao 距离（对应论文 Section 5 的美学代理层）。
 
-- 两个高斯分布之间的 Fisher–Rao 距离有闭式解（``fisher_rao_gaussian``）。
-- 高斯混合模型（GMM）之间的 Fisher–Rao 距离**无闭式解**；论文采用参考文献 [2]
-  的**分量近似（component-wise approximation）**。本模块给出该近似的参考实现：
-  对两个 GMM 的分量按混合权重加权求和。分量近似的具体实现细节以 [2] 的发布代码为准。
-"""
 
 from __future__ import annotations
 
@@ -13,8 +7,7 @@ import numpy as np
 
 def fisher_rao_gaussian(mu1: np.ndarray, cov1: np.ndarray,
                         mu2: np.ndarray, cov2: np.ndarray) -> float:
-    """两个多元高斯之间的 Fisher–Rao 距离（闭式）。
-
+ 
     d^2 = 1/2 * ln( det(Σ) / sqrt(det(Σ1) det(Σ2)) )
           + 1/2 * (μ1-μ2)^T Σ^{-1} (μ1-μ2),   其中 Σ = (Σ1 + Σ2) / 2
     """
