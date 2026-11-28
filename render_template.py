@@ -1,8 +1,5 @@
-"""固定渲染模板与四配置渲染（对应论文 Section 3 的渲染控制协议）。
 
-为保证配置间唯一变化因素是**元素位置与尺寸**，所有配置共享同一模板：
-相同调色板、字体族、纹理与渲染引擎（论文 Section 3）。
-"""
+
 
 from __future__ import annotations
 
@@ -50,8 +47,7 @@ class RenderTemplate:
 
 def render_layout(boxes: np.ndarray, canvas_size: tuple = (1024, 768),
                   template: dict = None, content_seed: int = 0) -> Image.Image:
-    """按固定模板渲染单个布局，返回 PIL 图像。
-
+   
     参数
     ----
     boxes : (N, 4) 归一化框 (x, y, w, h)，左上角原点。
@@ -81,10 +77,9 @@ def render_layout(boxes: np.ndarray, canvas_size: tuple = (1024, 768),
 
 def render_configs(layouts: Sequence, out_dir: str,
                    canvas_size: tuple = (1024, 768)) -> list:
-    """批量渲染多配置布局，落盘并返回 (image, meta) 列表。
+ 
 
-    同一 canvas_id 的所有配置使用同一 content_seed，落实“同画布配对”与
-    “仅布局变化”的约束。
+  
     """
     os.makedirs(out_dir, exist_ok=True)
     rendered = []
