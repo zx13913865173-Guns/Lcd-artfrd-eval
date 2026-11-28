@@ -1,9 +1,4 @@
-"""4.4 跨方法合规收敛：PosterLlama / UniLayDiff / RALF / CGL-GAN 对照。
 
-本节检验的是**合规收敛性**，不是美学排名：外部方法按 overlap 排序，
-检验 ArtFRD 排名是否与之对齐。RADM 单列为参考点，不计入秩一致性计数。
-
-运行：
     python -m src.experiments.exp4_cross_method --synthetic
 """
 
@@ -23,14 +18,14 @@ OVERLAP = {
     "RALF": {"PKU": 0.0095, "CGL": 0.0064},
     "CGL_GAN_baseline": {"CGL": 0.0080},
 }
-# ArtFRD 排名（1 为最低距离/最佳）
+
 ARTFRD_RANK = {"PosterLlama": 1, "UniLayDiff": 2, "RALF": 3,
                "CGL_GAN_baseline": 4}
-EXCLUDED = {"RADM": "报告指标集不含同一划分下可直接比较的 overlap，单列为参考点"}
+
 
 
 def run(synthetic: bool = True):
-    # 按 overlap 排序（越小越好），检验与 ArtFRD 排名是否一致
+
     ordered = sorted([m for m in OVERLAP if m in ARTFRD_RANK],
                      key=lambda m: OVERLAP[m].get("CGL", OVERLAP[m].get("PKU")))
     overlap_rank = {m: i + 1 for i, m in enumerate(ordered)}
