@@ -1,4 +1,3 @@
-"""公共工具：配置加载、目录与结果落盘。"""
 
 from __future__ import annotations
 
@@ -51,7 +50,7 @@ def parse_common_args():
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--synthetic", action="store_true",
-                    help="用论文数值生成合成数据跑通流程")
+                  
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--out", default="results")
     ap.add_argument("--seed", type=int, default=20251110)
