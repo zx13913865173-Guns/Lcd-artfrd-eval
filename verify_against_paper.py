@@ -1,6 +1,4 @@
-"""把复现结果与论文报告数值逐条核对，输出核对报告。
 
-用法：
     python scripts/verify_against_paper.py --results results
 """
 
