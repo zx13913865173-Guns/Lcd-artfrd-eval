@@ -1,11 +1,4 @@
-"""ArtFRD 四维特征提取（对应论文 Section 3 / 参考文献 [2]）。
 
-四个维度：brushstroke（笔触）、composition（构图）、lighting（光照）、color（色彩）。
-每个维度输出 4 个标量，拼接为 16 维特征向量。维度切片固定，便于做特征消融。
-
-说明：ArtFRD 的完整特征实现以参考文献 [2] 的发布代码为准；本模块按论文描述给出
-参考实现（各维度用可解释的图像统计量近似）。
-"""
 
 from __future__ import annotations
 
@@ -75,15 +68,7 @@ def extract_feature_vector(image, boxes: Optional[np.ndarray] = None,
                            suppress: Optional[str] = None,
                            suppress_value: Optional[np.ndarray] = None
                            ) -> np.ndarray:
-    """提取单张图像的四维特征向量（16 维）。
-
-    参数
-    ----
-    image : PIL.Image 或 (H, W, 3) ndarray。
-    boxes : (N, 4) 归一化布局框，用于 composition 维度。
-    dims  : 使用的维度子集（特征消融时用）。
-    suppress : 要抑制的维度名；该维度被替换为 ``suppress_value``（默认零向量），
-               对应论文 Section 7.2 的特征消融（图像固定、仅抑制提取维度）。
+ 
     """
     from PIL import Image
     arr = np.asarray(image.convert("RGB") if isinstance(image, Image.Image) else image,
