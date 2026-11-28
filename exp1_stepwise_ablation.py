@@ -1,13 +1,4 @@
-"""4.1 逐步消融：合规 × 美学的联合归因。
 
-产出：
-- 四配置的合规指标与 ArtFRD 距离汇总（对应 Figure 2）
-- Full–w/o Projection 在三种参考下的配对缺口
-- 组内收敛相关（每配置 N = 150）与方向一致计数
-- C3–C4 的 McNemar 检验 + Newcombe CI
-- 3×3 负样本敏感性（mild / moderate / severe）
-
-运行：
     python -m src.experiments.exp1_stepwise_ablation --synthetic
 """
 
