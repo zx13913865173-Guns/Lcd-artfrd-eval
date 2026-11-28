@@ -1,12 +1,4 @@
-"""7.2 特征消融：在渲染图像固定时抑制 ArtFRD 的四个特征维度。
 
-对随机一半画布（75 张 × 4 维度 = 300 个样本）分别抑制 brushstroke /
-composition / lighting / color，记录 ArtFRD 距离相对全特征基线的增量。
-
-注意：各维度为**独立的敏感性对比**，不是 Full–w/o Projection 缺口的可加分解
-（高斯混合的分量近似在特征维度上不可加）。
-
-运行：
     python -m src.experiments.exp6_feature_ablation --synthetic
 """
 
@@ -21,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 
 from src.utils import parse_common_args, save_json
 
-# 论文 Section 7.2 报告的抑制增量
+
 DELTA = {"composition": 0.081, "lighting": 0.021,
          "brushstroke": 0.019, "color": 0.013}
 N_SAMPLES = 300
