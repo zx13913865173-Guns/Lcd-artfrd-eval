@@ -1,12 +1,4 @@
-"""3×3 负样本扰动（对应论文 Section 4.1 的 negative-control sensitivity）。
 
-设计：3 种扰动类型 × 3 个严重度，共 9 个单元；150 个负样本由 150 张 Full
-输出各随机指派到 9 个单元（每格 16 或 17 张，每严重度 50 张、每类型 50 张）。
-
-严重度阈值（论文 Section 4.1）：
-    displacement      : 元素中心相对画布宽的位移    <2% / 2–5% / >5%
-    size_jitter       : 相对原元素尺寸的缩放变化    <10% / 10–25% / >25%
-    margin_violation  : 相对所需边距的越界幅度      <10% / 10–30% / >30%
 """
 
 from __future__ import annotations
@@ -40,7 +32,7 @@ def _draw_severity(rng: np.random.Generator, kind: str) -> str:
 
 def apply_perturbation(boxes: np.ndarray, perturb_type: str, severity: str,
                        rng: np.random.Generator) -> np.ndarray:
-    """对布局施加指定类型与严重度的扰动，返回新布局。"""
+
     b = np.asarray(boxes, dtype=float).copy()
     if len(b) == 0:
         return b
@@ -72,9 +64,8 @@ def apply_perturbation(boxes: np.ndarray, perturb_type: str, severity: str,
 def build_negative_controls(boxes: np.ndarray, n: int,
                             rng: np.random.Generator
                             ) -> Tuple[List[np.ndarray], List[Tuple[str, str]]]:
-    """为 n 张 Full 输出各生成一个负样本，随机指派到 9 个单元。
 
-    返回 (扰动布局列表, (type, severity) 标签列表)。
+
     """
     cells = [(t, s) for t in PERTURB_TYPES for s in SEVERITIES]
     assign = rng.integers(0, len(cells), size=n)
