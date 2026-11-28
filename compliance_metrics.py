@@ -1,10 +1,4 @@
-"""合规四指标（对应论文 Section 5 的合规层）。
 
-- feasibility rate : 满足全部约束的布局占比（二值，配对报告 SE）
-- overlap rate     : 元素两两重叠面积占比
-- alignment error  : 对齐误差（像素）
-- OCR confidence   : 渲染后文本的 OCR 置信度（真实模式用 pytesseract）
-"""
 
 from __future__ import annotations
 
@@ -16,7 +10,7 @@ from .constraint_screen import _xyxy, passes_screen
 
 
 def feasibility(layouts: Sequence[np.ndarray], margin: float = 0.05) -> np.ndarray:
-    """逐布局的可行性指示（bool 数组）。"""
+  
     return np.array([passes_screen(b, margin) for b in layouts], dtype=bool)
 
 
@@ -25,7 +19,7 @@ def feasibility_rate(layouts: Sequence[np.ndarray], margin: float = 0.05) -> flo
 
 
 def overlap_rate(layouts: Sequence[np.ndarray]) -> np.ndarray:
-    """逐布局的重叠占比（两两重叠面积之和 / 画布面积）。"""
+   
     out = []
     for boxes in layouts:
         xy = _xyxy(boxes)
@@ -42,7 +36,7 @@ def overlap_rate(layouts: Sequence[np.ndarray]) -> np.ndarray:
 
 def alignment_error(layouts: Sequence[np.ndarray], canvas_size: tuple = (1024, 768)
                     ) -> np.ndarray:
-    """对齐误差（像素）：同列元素左边的中位偏差 + 同行元素顶边的中位偏差。"""
+   
     W, H = canvas_size
     out = []
     for boxes in layouts:
@@ -63,11 +57,7 @@ def alignment_error(layouts: Sequence[np.ndarray], canvas_size: tuple = (1024, 7
 
 
 def ocr_confidence(images: Sequence, lang: str = "eng") -> np.ndarray:
-    """渲染图像的 OCR 置信度（0–1）。
 
-    真实模式需安装 pytesseract；未安装时回退到基于图像对比度的代理，
-    仅保证流程可跑通，不代表真实 OCR 置信度。
-    """
     try:
         import pytesseract
         out = []
@@ -87,7 +77,7 @@ def ocr_confidence(images: Sequence, lang: str = "eng") -> np.ndarray:
 
 
 def summarize_compliance(layouts: Sequence[np.ndarray]) -> Dict[str, float]:
-    """汇总一个配置的合规指标（均值口径）。"""
+  
     lay = list(layouts)
     return {
         "feasibility_rate": feasibility_rate(lay),
