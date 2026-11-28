@@ -1,8 +1,4 @@
-"""4.3 跨数据集泛化：CGL 评估集 → PKU 迁移集。
 
-判据为**秩持续性**：两配置的距离排序在跨数据集后不变，缺口符号不反转。
-
-运行：
     python -m src.experiments.exp3_cross_dataset --synthetic
 """
 
