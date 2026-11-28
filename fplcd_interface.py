@@ -1,15 +1,5 @@
-"""FP-LCD 生成器接口（对应论文 Section 3 的四个配置）。
 
-本模块只提供**调用接口与配置开关**；真正的生成器实现来自参考文献 [1]
-(Feasibility-projection-guided layout-constrained diffusion)。复现评估链时，
-把本地 FP-LCD 实现与权重接入 ``FPLCDInterface.generate()`` 即可；若只验证评估
-链路，可用 ``synthetic=True`` 走合成分支。
 
-四个配置（论文 Section 3）：
-    C1_Full            : 投影 + 硬约束 + 软约束 + 自适应权重 + OCR 引导（完整管线）
-    C2_wo_Projection   : 去掉投影，其余保留（约束仅靠可微惩罚）
-    C3_HardOnly        : 保留投影与硬约束，去掉软约束（自适应权重随之失效）
-    C4_wo_Adaptive     : 保留投影、硬约束与软约束（固定权重），去掉自适应权重
 """
 
 from __future__ import annotations
@@ -51,10 +41,6 @@ class Layout:
 
 class FPLCDInterface:
     """FP-LCD 生成器调用封装。
-
-    真实模式下 ``generate`` 应调用本地 FP-LCD 实现；当前预留 ``self._impl`` 钩子，
-    未接入时抛错提示。合成模式（``synthetic=True``）由 ``src.synthetic`` 提供布局。
-    """
 
     def __init__(self, config: str, projection_interval: int = 3, seed: int = 0):
         if config not in CONFIG_FLAGS:
