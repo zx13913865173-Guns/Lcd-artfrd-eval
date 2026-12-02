@@ -66,8 +66,6 @@ fplcd-artfrd-eval/
 Installation and Running
 pip install -r requirements.txt
 
-Synthetic mode (run the full pipeline without real datasets, using paper-reported values to generate synthetic data)
-bash scripts/run_all.sh --synthetic
 
 Real mode (requires placing CGL / PKU data in data/ and connecting the FP-LCD generator)
 bash scripts/run_all.sh --real
