@@ -79,9 +79,7 @@ python scripts/verify_against_paper.py
 
 Key Reproduction Points and Boundaries
 Statistical unit: configuration-level comparisons are paired within canvases; correlation analyses are at the layout-sample level (N=150 per configuration).
-No aggregate total score: the conclusion is a cross-condition pattern of “directionally consistent + stably separated,” rather than a single composite index.
-Reference distributions cannot be compared across scales: the compliance-screened control is a subset of the primary reference, so only the sign and direction of the gap are interpreted, not the gap magnitude.
-Text CIs are paired normal approximations; the bands in figures are paired bootstrap (B=2000).
+
 The details of ArtFRD's GMM + Fisher–Rao component approximation follow the released implementation in reference [2]; this repository provides a reference implementation according to the paper description and annotates it at the relevant functions.
 
 
