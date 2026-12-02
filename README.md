@@ -70,7 +70,6 @@ pip install -r requirements.txt
 Real mode (requires placing CGL / PKU data in data/ and connecting the FP-LCD generator)
 bash scripts/run_all.sh --real
 
-Run a single experiment:
 
 python -m src.experiments.exp1_stepwise_ablation --synthetic
 python scripts/verify_against_paper.py
